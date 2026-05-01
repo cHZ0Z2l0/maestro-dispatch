@@ -1,0 +1,163 @@
+{
+  "environment": {
+    "current": "dev",
+    "broadcast": false,
+    "dev_home_dir": "C:\\Task\\DispatchMaestro",
+    "prod_home_dir": "C:\\Task\\DispatchMaestro",
+    "email_cim": "cim@your-company.com"
+  },
+  "maestro": {
+    "_comment_shutdown": "Set shutdown to true to gracefully stop Maestro on next config read. After shutdown, this flag remains true. You must manually set it back to false before restarting.",
+    "shutdown": false,
+    "status_tool_exe": "\\\\dispatch-server\\bin\\status_tool.exe",
+
+    "_comment_load_balancing": "Set load_balancing.enabled to false to use single dispatch_server mode",
+    "load_balancing": {
+      "enabled": true,
+      "strategy": "round_robin",
+      "max_dispatchers_per_server": 4,
+      "total_dispatchers": 12,
+      "reserved_for_force_fresh": 2
+    },
+
+    "_comment_single_server": "Used when load_balancing.enabled = false",
+    "dispatch_server": "dispatch-server.your-company.com",
+    "dispatch_port": "20060",
+
+    "_comment_multiple_servers": "Used when load_balancing.enabled = true",
+    "dispatch_servers": [
+      "dispatch-server-01",
+      "dispatch-server-02",
+      "dispatch-server-03"
+    ],
+    "dispatch_ports": [
+      "20061",
+      "20062",
+      "20063",
+      "20064"
+    ],
+
+    "dev_temp_output_dir": "D:\\dispatch_cache\\dev",
+    "prod_temp_output_dir": "D:\\dispatch_cache\\prod",
+    "dev_network_drive": "\\\\dev-network-share\\dispatch_cache",
+    "prod_network_drive": "\\\\prod-network-share\\dispatch_cache",
+    "command_timeout": 45,
+    "worker_timeout": 300,
+
+    "max_retries": 3,
+    "max_concurrent_workers": 10,
+
+    "_comment_refresh_interval_tier1": "this is also used by config refresh. it will reread the config file every time tier 1 tools are refreshed",
+    "refresh_interval_tier1": 120,
+    "refresh_interval_tier2": 302400,
+    "refresh_interval_tier3": 43200,
+
+    "_comment_tier_queue_refill": "How often to refill queue sections from cached tier lists (in seconds)",
+    "tier1_queue_refill_interval": 60,
+    "tier2_queue_refill_interval": 1200,
+    "tier3_queue_refill_interval": 2400,
+
+    "_comment_tier_queue_refill_readable": "Tier 1: 30 sec, Tier 2: 20 min = 1200 sec, Tier 3: 40 min = 2400 sec",
+
+    "heartbeat_interval": 600,
+    "_comment_log_health": "How often Maestro checks log directory health (seconds)",
+    "log_health_check_interval": 21600,
+    "cleanup_target_time": "05:30",
+    "log_cleaner_path": "C:\\Task\\logCleaner\\logCleaner.ps1",
+    "maestro_log_rotation_size_mb": 50,
+    "maestro_log_max_backups": 5,
+
+    "_comment_cold_start": "Cold start initialization settings",
+    "cold_start_staleness_minutes": 10
+  },
+
+  "_comment_queue_monitoring": "Queue monitoring and alerting configuration",
+  "queue_monitoring": {
+    "enabled": true,
+    "log_interval_seconds": 300,
+    "alert_tier2_wait_minutes": 30,
+    "alert_tier3_wait_minutes": 60,
+    "alert_cooldown_minutes": 30
+  },
+
+  "log_management": {
+    "reporting": {
+      "enabled": true,
+      "_comment_interval": "Maestro calls log_manager --report every N hours",
+      "check_interval_hours": 6,
+      "_comment_thresholds": "Thresholds for alerting",
+      "alert_thresholds": {
+        "file_size_warning_mb": 2,
+        "file_size_critical_mb": 4,
+        "total_size_warning_gb": 3,
+        "cleanup_overdue_hours": 72
+      }
+    },
+    "cleanup": {
+      "_comment_rotation": "Rotate files larger than this threshold",
+      "rotation_threshold_mb": 1,
+      "_comment_backup": "Number of rotated backups to keep (.1, .2, .3)",
+      "backup_count": 3,
+      "_comment_retention": "Delete archived files older than this many days",
+      "archive_retention_days": 90,
+      "_comment_archive_dir": "Where to store archived logs (absolute or relative to home_dir). If not specified, defaults to logs/archive",
+      "archive_directory": "D:\\Archive_DispatchMaestro",
+      "_comment_email": "Send summary email after cleanup",
+      "email_summary": true
+    },
+    "_comment_scheduler": "Expected Task Scheduler configuration",
+    "task_scheduler": {
+      "expected_run_time": "02:00",
+      "expected_frequency_hours": 24
+    }
+  },
+
+  "prod_python_call": {
+    "worker_python_call": "C:\\Task\\DispatchMaestro\\venv\\Scripts\\python.exe",
+    "maestro_python_call": "C:\\Task\\DispatchMaestro\\venv\\Scripts\\python.exe"
+  },
+  "dev_python_call": {
+    "worker_python_call": "C:\\Task\\DispatchMaestro\\venv\\Scripts\\python.exe",
+    "maestro_python_call": "C:\\Task\\DispatchMaestro\\venv\\Scripts\\python.exe"
+  },
+  "dev_db": {
+    "username": "db_user",
+    "password": "YOUR_DEV_PASSWORD",
+    "dsn": "dev-db.your-company.local:1521/DEVDB"
+  },
+  "dev_worker_db": {
+    "username": "db_readonly_user",
+    "password": "YOUR_DEV_WORKER_PASSWORD",
+    "dsn": "(DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = dev-db.your-company.com)(PORT = 1521))) (CONNECT_DATA = (SID = DEVDB)(SERVER = DEDICATED)))"
+  },
+  "prod_worker_db": {
+    "username": "db_readonly_user",
+    "password": "YOUR_PROD_WORKER_PASSWORD",
+    "dsn": "(DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = prod-db.your-company.com)(PORT = 1521))) (CONNECT_DATA = (SID = PRODDB)(SERVER = DEDICATED)))"
+  },
+  "dev_maestro_db": {
+    "username": "maestro_db_user",
+    "password": "YOUR_DEV_MAESTRO_PASSWORD",
+    "dsn": "(DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = dev-db.your-company.com)(PORT = 1522))) (CONNECT_DATA = (SID = DEVDB)(SERVER = DEDICATED)))"
+  },
+  "prod_maestro_db": {
+    "username": "maestro_db_user",
+    "password": "YOUR_PROD_MAESTRO_PASSWORD",
+    "dsn": "(DESCRIPTION = (ADDRESS_LIST = (ADDRESS = (PROTOCOL = TCP)(HOST = prod-db.your-company.com)(PORT = 1522))) (CONNECT_DATA = (SID = PRODDB)(SERVER = DEDICATED)))"
+  },
+  "dev_email": {
+    "smtp_server": "smtp.your-company.com",
+    "sender": "dispatch-maestro-dev-no-reply@your-company.com",
+    "receiver": "your-email@your-company.com"
+  },
+  "prod_email": {
+    "smtp_server": "smtp.your-company.com",
+    "sender": "dispatch-maestro-no-reply@your-company.com",
+    "receiver": "operations@your-company.com;dispatch-team@your-company.com"
+  },
+  "tool_priorities": {
+    "tier1_tools": [],
+    "tier2_tools": [],
+    "tier3_tools": []
+  }
+}

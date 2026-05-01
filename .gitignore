@@ -1,0 +1,31 @@
+# Credentials and environment config - NEVER commit these
+config/maestro_config.json
+
+# Provide a template instead
+# Copy maestro_config.template.json to maestro_config.json and fill in your values
+
+# Logs
+*.log
+logs/
+archive/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+env/
+.env
+
+# Lock files (runtime only)
+locks/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
